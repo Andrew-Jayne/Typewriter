@@ -1,25 +1,28 @@
 .view-content {
-  font-family: var(--font-text);
+  font-family: inherit;
+  overflow-wrap: anywhere;
   line-height: 1.8;
   font-size: 16px;
 }
 
+.view-content img,
+.view-content table {
+  max-width: 100%;
+}
+
 .view-content h1 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 32px;
   font-weight: 600;
   margin: 24px 0 16px 0;
 }
 
 .view-content h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 24px;
   font-weight: 600;
   margin: 20px 0 12px 0;
 }
 
 .view-content h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
   font-weight: 600;
   margin: 16px 0 8px 0;

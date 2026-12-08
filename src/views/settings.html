@@ -1,0 +1,153 @@
+<div class="settings-overlay" id="settings-modal" data-ref="overlay">
+    <div class="settings-modal">
+        <h2>Settings</h2>
+
+        <div class="settings-section">
+            <div class="settings-row">
+                <span>Font size</span>
+                <div class="font-size-setting">
+                    <input type="number" id="setting-font-size" data-ref="fontSize" min="8" max="128" value="16" />
+                    <span class="font-size-unit">px</span>
+                </div>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Show line numbers beside the editor">Line numbers</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-line-numbers" data-ref="lineNumbers" aria-label="Line numbers" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Use the selected monospace font">Use monospace</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-monospace" data-ref="monospace" aria-label="Use monospace" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Let the text use more of the window's width">Wide mode</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-wide" data-ref="wide" aria-label="Wide mode" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Show hints like this one on hover">Tooltips</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-tooltips" data-ref="tooltips" aria-label="Tooltips" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Show the word and character count">Word count</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-word-count" data-ref="wordCount" aria-label="Word count" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span data-tooltip="Hide the toolbar. Press Cmd/Ctrl+, to reopen settings">Focus mode</span>
+                <label class="toggle-control">
+                    <input type="checkbox" id="toggle-focus-mode" data-ref="focusMode" aria-label="Focus mode" />
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+        </div>
+
+        <details class="settings-section settings-fold" data-ref="fontsFold">
+            <summary><h3>Fonts</h3></summary>
+            <div class="settings-error" id="custom-font-error" data-ref="fontError"></div>
+            <div class="settings-row">
+                <label for="setting-text-font">Primary Font</label>
+                <div class="font-setting">
+                    <select class="settings-select" id="setting-text-font" data-ref="textFont">
+                        <option value="georgia">Georgia</option>
+                        <option value="chicago">Chicago</option>
+                        <option value="tnr">Times New Roman</option>
+                        <option value="helvetica">Helvetica</option>
+                        <option value="custom" id="option-text-custom">Custom</option>
+                    </select>
+                    <div class="font-action" id="text-font-action">
+                        <button type="button" class="font-action-btn" id="btn-upload-text-font" data-variant="upload"
+                            title="Upload a font (.woff, .woff2, .ttf, .otf)" aria-label="Upload primary font">
+                            <span data-icon="upload"></span>
+                        </button>
+                        <button type="button" class="font-action-btn" id="btn-remove-text-font" data-variant="clear"
+                            aria-label="Remove custom primary font" hidden>
+                            <span data-icon="close-menu"></span>
+                        </button>
+                    </div>
+                    <input type="file" class="hidden" id="file-text-font"
+                        accept=".woff,.woff2,.ttf,.otf,font/woff,font/woff2" />
+                </div>
+            </div>
+            <div class="settings-row">
+                <label for="setting-mono-font">Monospace Font</label>
+                <div class="font-setting">
+                    <select class="settings-select" id="setting-mono-font" data-ref="monoFont">
+                        <option value="classic">Courier</option>
+                        <option value="default">Menlo</option>
+                        <option value="custom" id="option-mono-custom">Custom</option>
+                    </select>
+                    <div class="font-action" id="mono-font-action">
+                        <button type="button" class="font-action-btn" id="btn-upload-mono-font" data-variant="upload"
+                            title="Upload a font (.woff, .woff2, .ttf, .otf)" aria-label="Upload monospace font">
+                            <span data-icon="upload"></span>
+                        </button>
+                        <button type="button" class="font-action-btn" id="btn-remove-mono-font" data-variant="clear"
+                            aria-label="Remove custom monospace font" hidden>
+                            <span data-icon="close-menu"></span>
+                        </button>
+                    </div>
+                    <input type="file" class="hidden" id="file-mono-font"
+                        accept=".woff,.woff2,.ttf,.otf,font/woff,font/woff2" />
+                </div>
+            </div>
+        </details>
+
+        <details class="settings-section settings-fold" data-ref="colorsFold">
+            <summary><h3>Custom Colors</h3></summary>
+            <div class="settings-error" id="diy-color-error" data-ref="diyError"></div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-bg-picker" data-field="bg" />
+                <label>Background<input type="text" class="settings-color-input" id="diy-bg-hex" spellcheck="false"
+                        placeholder="#000000" data-field="bg" /></label>
+
+            </div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-text-picker" data-field="text" />
+                <label>Text<input type="text" class="settings-color-input" id="diy-text-hex" spellcheck="false"
+                        placeholder="#00ff00" data-field="text" /></label>
+
+            </div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-accent-picker" data-field="accent" />
+                <label>Accent<input type="text" class="settings-color-input" id="diy-accent-hex" spellcheck="false"
+                        placeholder="#00ff00" data-field="accent" /></label>
+
+            </div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-border-picker" data-field="border" />
+                <label>Border<input type="text" class="settings-color-input" id="diy-border-hex" spellcheck="false"
+                        placeholder="#ffffff" data-field="border" /></label>
+
+            </div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-hover-picker" data-field="hover" />
+                <label>Hover<input type="text" class="settings-color-input" id="diy-hover-hex" spellcheck="false"
+                        placeholder="#5c5c5c" data-field="hover" /></label>
+
+            </div>
+            <div class="settings-color-row">
+                <input type="color" class="settings-swatch" id="diy-mid-gray-picker" data-field="mid-gray" />
+                <label>Mid Gray<input type="text" class="settings-color-input" id="diy-mid-gray-hex" spellcheck="false"
+                        placeholder="#bababa" data-field="mid-gray" /></label>
+
+            </div>
+        </details>
+
+        <div class="settings-modal-buttons">
+            <button type="button" id="btn-close-settings" data-ref="close">Close</button>
+        </div>
+    </div>
+</div>

@@ -1,24 +1,36 @@
+import { Enum } from "aspen";
 import darkness from "./icons/darkness.svg?raw";
 import dawn from "./icons/dawn.svg?raw";
 import daylight from "./icons/daylight.svg?raw";
 import diy from "./icons/diy.svg?raw";
 import dusk from "./icons/dusk.svg?raw";
 
-const Mode = Object.freeze({
+const Mode = Enum.define({
   EDIT: "edit",
   VIEW: "view",
 });
 
-const DiyFields = Object.freeze(["bg", "text", "accent", "border"]);
-
-const DiyStateKeys = Object.freeze({
-  bg: "diyBg",
-  text: "diyText",
-  accent: "diyAccent",
-  border: "diyBorder",
+const DiyField = Enum.define({
+  BG: "bg",
+  TEXT: "text",
+  ACCENT: "accent",
+  BORDER: "border",
+  HOVER: "hover",
+  MID_GRAY: "mid-gray",
 });
 
-const Theme = Object.freeze({
+/** @typedef {import("aspen").EnumValue<typeof DiyField>} DiyFieldName */
+
+const DiyStateKeys = Object.freeze({
+  [DiyField.BG]: "diyBg",
+  [DiyField.TEXT]: "diyText",
+  [DiyField.ACCENT]: "diyAccent",
+  [DiyField.BORDER]: "diyBorder",
+  [DiyField.HOVER]: "diyHover",
+  [DiyField.MID_GRAY]: "diyMidGray",
+});
+
+const Theme = Enum.define({
   DAWN: "dawn",
   DAYLIGHT: "daylight",
   DUSK: "dusk",
@@ -26,9 +38,7 @@ const Theme = Object.freeze({
   DIY: "diy",
 });
 
-/** @typedef {(typeof Theme)[keyof typeof Theme]} ThemeName */
-
-const Themes = Object.values(Theme);
+/** @typedef {import("aspen").EnumValue<typeof Theme>} ThemeName */
 
 const ThemeClasses = Object.freeze({
   [Theme.DAYLIGHT]: "daylight-mode",
@@ -46,7 +56,7 @@ const ThemeIcons = Object.freeze({
   [Theme.DIY]: diy,
 });
 
-const TextFont = Object.freeze({
+const TextFont = Enum.define({
   GEORGIA: "georgia",
   CHICAGO: "chicago",
   TNR: "tnr",
@@ -54,25 +64,22 @@ const TextFont = Object.freeze({
   CUSTOM: "custom",
 });
 
-const MonoFont = Object.freeze({
+const MonoFont = Enum.define({
   CLASSIC: "classic",
   DEFAULT: "default",
   CUSTOM: "custom",
 });
 
-const FontSlot = Object.freeze({
+const FontSlot = Enum.define({
   TEXT: "text",
   MONO: "mono",
 });
 
-/** @typedef {(typeof FontSlot)[keyof typeof FontSlot]} FontSlotName */
-
-const Elements = Object.freeze({});
+/** @typedef {import("aspen").EnumValue<typeof FontSlot>} FontSlotName */
 
 export {
-  DiyFields,
+  DiyField,
   DiyStateKeys,
-  Elements,
   FontSlot,
   Mode,
   MonoFont,
@@ -80,5 +87,4 @@ export {
   Theme,
   ThemeClasses,
   ThemeIcons,
-  Themes,
 };

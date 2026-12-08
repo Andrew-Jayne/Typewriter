@@ -15,24 +15,25 @@ import {
   handleTooltips,
   handleWideMode,
   handleWordCount,
+  syncDiyColors,
   syncFullscreenIcon,
   updateLineNumbers,
   updateWordCount,
 } from "@/state_functions.js";
-import { syncSettingsControls } from "@/ui.js";
+
+const MIN_FONT_SIZE = 8;
+const MAX_FONT_SIZE = 128;
 
 class TypewriterState extends StateTree {
   namespace = "tw.";
 
-  mode = StateLeaf.string({
+  mode = StateLeaf.enum(Mode, {
     default: Mode.EDIT,
-    allowed: Object.values(Mode),
     onUpdate: [handleModeChange, updateWordCount, updateLineNumbers],
   });
 
-  theme = StateLeaf.string({
+  theme = StateLeaf.enum(Theme, {
     default: Theme.DAYLIGHT,
-    allowed: Object.values(Theme),
     bootMirror: true,
     onUpdate: [handleThemeChange],
   });
@@ -48,75 +49,91 @@ class TypewriterState extends StateTree {
 
   enableWideMode = StateLeaf.boolean({
     default: false,
-    onUpdate: [handleWideMode, syncSettingsControls],
+    onUpdate: [handleWideMode],
   });
 
   showTooltips = StateLeaf.boolean({
     default: true,
-    onUpdate: [handleTooltips, syncSettingsControls],
+    onUpdate: [handleTooltips],
   });
 
   showWordCount = StateLeaf.boolean({
     default: true,
-    onUpdate: [handleWordCount, syncSettingsControls],
+    onUpdate: [handleWordCount],
   });
 
   diyBg = StateLeaf.string({
-    default: "#faf9f5",
+    default: "#000000",
     bootMirror: true,
-    onUpdate: [syncSettingsControls],
+    onUpdate: [syncDiyColors],
   });
 
   diyText = StateLeaf.string({
-    default: "#141413",
-    onUpdate: [syncSettingsControls],
+    default: "#00ff00",
+    onUpdate: [syncDiyColors],
   });
 
   diyAccent = StateLeaf.string({
-    default: "#d97757",
-    onUpdate: [syncSettingsControls],
+    default: "#00ff00",
+    onUpdate: [syncDiyColors],
   });
 
   diyBorder = StateLeaf.string({
-    default: "#e8e6dc",
-    onUpdate: [syncSettingsControls],
+    default: "#ffffff",
+    onUpdate: [syncDiyColors],
+  });
+
+  diyHover = StateLeaf.string({
+    default: "#5c5c5c",
+    onUpdate: [syncDiyColors],
+  });
+
+  diyMidGray = StateLeaf.string({
+    default: "#bababa",
+    onUpdate: [syncDiyColors],
   });
 
   fontSize = StateLeaf.number({
     default: 16,
-    onUpdate: [handleFontSizeChange, syncSettingsControls],
+    allowed: Array.from(
+      { length: MAX_FONT_SIZE - MIN_FONT_SIZE + 1 },
+      (_slot, index) => MIN_FONT_SIZE + index,
+    ),
+    migrate: function clampFontSize(old) {
+      if (typeof old !== "number" || Number.isFinite(old) === false) {
+        return 16;
+      }
+      return Math.min(MAX_FONT_SIZE, Math.max(MIN_FONT_SIZE, Math.round(old)));
+    },
+    onUpdate: [handleFontSizeChange],
   });
 
   showLineNumbers = StateLeaf.boolean({
     default: false,
-    onUpdate: [handleShowLineNumbers, syncSettingsControls],
+    onUpdate: [handleShowLineNumbers],
   });
 
   useMonospace = StateLeaf.boolean({
     default: false,
-    onUpdate: [handleMonospace, syncSettingsControls],
+    onUpdate: [handleMonospace],
   });
 
-  textFont = StateLeaf.string({
+  textFont = StateLeaf.enum(TextFont, {
     default: TextFont.GEORGIA,
-    allowed: Object.values(TextFont),
-    onUpdate: [handleTextFont, syncSettingsControls],
+    onUpdate: [handleTextFont],
   });
 
-  monoFont = StateLeaf.string({
+  monoFont = StateLeaf.enum(MonoFont, {
     default: MonoFont.CLASSIC,
-    allowed: Object.values(MonoFont),
-    onUpdate: [handleMonoFont, syncSettingsControls],
+    onUpdate: [handleMonoFont],
   });
 
   customTextFontName = StateLeaf.string({
     default: "",
-    onUpdate: [syncSettingsControls],
   });
 
   customMonoFontName = StateLeaf.string({
     default: "",
-    onUpdate: [syncSettingsControls],
   });
 
   fullscreen = StateLeaf.boolean({
@@ -129,6 +146,16 @@ class TypewriterState extends StateTree {
     default: false,
     persistent: false,
     onUpdate: [handleSettingsOpen],
+  });
+
+  fontsOpen = StateLeaf.boolean({
+    default: false,
+    persistent: false,
+  });
+
+  colorsOpen = StateLeaf.boolean({
+    default: false,
+    persistent: false,
   });
 
   themePickerOpen = StateLeaf.boolean({
@@ -146,7 +173,7 @@ class TypewriterState extends StateTree {
   focusMode = StateLeaf.boolean({
     default: false,
     persistent: false,
-    onUpdate: [applyFocusMode, syncSettingsControls],
+    onUpdate: [applyFocusMode],
   });
 }
 

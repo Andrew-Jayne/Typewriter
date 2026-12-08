@@ -1,3 +1,39 @@
+:root {
+  --editor-line-height: 1.8;
+
+  /* Standard fonts */
+  --font-georgia: Georgia, "Times New Roman", Times, serif;
+  --font-chicago: Chicago, "Iowan Old Style", Georgia, serif;
+  --font-tnr: "Times New Roman", Times, Tinos, "Liberation Serif", serif;
+  --font-helvetica: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+
+  /* Monospace */
+  --font-mono-default: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --font-mono-classic: "Courier New", "Courier Prime", Cousine, monospace;
+
+  --font-text: var(--font-georgia);
+  --font-mono: var(--font-mono-classic);
+}
+
+:root[data-font="chicago"] {
+  --font-text: var(--font-chicago);
+}
+:root[data-font="tnr"] {
+  --font-text: var(--font-tnr);
+}
+:root[data-font="helvetica"] {
+  --font-text: var(--font-helvetica);
+}
+:root[data-font="custom"] {
+  --font-text: "Typewriter Custom Text", var(--font-georgia);
+}
+:root[data-mono-font="default"] {
+  --font-mono: var(--font-mono-default);
+}
+:root[data-mono-font="custom"] {
+  --font-mono: "Typewriter Custom Mono", var(--font-mono-classic);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,8 +47,17 @@ body {
     color 0.3s;
 }
 
+body.monospace {
+  font-family: var(--font-mono);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
 button {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   padding: 8px 16px;
   border: 1px solid transparent;
   background: transparent;
@@ -30,7 +75,6 @@ button {
   position: fixed;
   bottom: 20px;
   right: 40px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
   padding: 8px 12px;
   border-radius: 6px;
@@ -39,7 +83,10 @@ button {
 }
 
 #typewriter-container {
-  max-width: 900px;
+  --gutter-start: 20px;
+  --gutter-end: 64px;
+  max-width: calc(900px + var(--gutter-start) + var(--gutter-end));
+  padding-inline: var(--gutter-start) var(--gutter-end);
   margin: 0 auto;
   min-height: 100vh;
 }

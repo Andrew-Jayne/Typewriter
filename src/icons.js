@@ -12,6 +12,7 @@ import hamburger from "./icons/hamburger.svg?raw";
 import openFile from "./icons/open-file.svg?raw";
 import save from "./icons/save.svg?raw";
 import settings from "./icons/settings.svg?raw";
+import upload from "./icons/upload.svg?raw";
 import viewMode from "./icons/view-mode.svg?raw";
 import { isKeyOf } from "./utils.js";
 
@@ -30,6 +31,7 @@ const ICONS = Object.freeze({
   "open-file": openFile,
   save: save,
   settings: settings,
+  upload: upload,
   "view-mode": viewMode,
 });
 

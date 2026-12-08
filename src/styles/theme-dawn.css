@@ -3,8 +3,8 @@
   --dawn-text: #2d2218;
   --dawn-border: #bfb09d;
   --dawn-hover: #d0c4b3;
-  --dawn-mid-gray: #8a7f70;
-  --dawn-accent: #d97757;
+  --dawn-mid-gray: #7d6c5a;
+  --dawn-accent: #a53e1bc1;
 }
 
 body.dawn-mode {
@@ -49,21 +49,8 @@ body.dawn-mode [data-tooltip]::after {
   color: var(--dawn-bg);
 }
 
-body.dawn-mode .mode-toggle.flash {
-  animation-name: mode-flash-dawn;
-}
-
-@keyframes mode-flash-dawn {
-  0% {
-    background: transparent;
-  }
-  30% {
-    background: #d97757;
-    color: #ffffff;
-  }
-  100% {
-    background: transparent;
-  }
+body.dawn-mode .mode-toggle {
+  --mode-flash: var(--dawn-accent);
 }
 
 body.dawn-mode .theme-picker-menu {
