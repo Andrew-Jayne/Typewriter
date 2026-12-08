@@ -2,10 +2,10 @@
   --darkness-bg: #000000;
   --darkness-surface: #0a0c10;
   --darkness-text: #e0e4ea;
-  --darkness-border: rgba(160, 170, 185, 0.2);
-  --darkness-hover: rgba(160, 170, 185, 0.1);
-  --darkness-mid-gray: rgba(160, 170, 185, 0.4);
-  --darkness-accent: #5a9fd4;
+  --darkness-border: #202225;
+  --darkness-hover: #101112;
+  --darkness-mid-gray: #989a9e;
+  --darkness-accent: #d7d7d6;
 }
 
 body.darkness-mode {
@@ -36,7 +36,7 @@ body.darkness-mode button.primary:hover {
 body.darkness-mode .word-count {
   background: var(--darkness-bg);
   border-color: var(--darkness-border);
-  color: rgba(160, 170, 185, 0.5);
+  color: #50555c;
 }
 
 body.darkness-mode .toolbar {
@@ -50,21 +50,9 @@ body.darkness-mode [data-tooltip]::after {
   color: var(--darkness-surface);
 }
 
-body.darkness-mode .mode-toggle.flash {
-  animation-name: mode-flash-darkness;
-}
-
-@keyframes mode-flash-darkness {
-  0% {
-    background: transparent;
-  }
-  30% {
-    background: #2a4d6e;
-    color: #ffffff;
-  }
-  100% {
-    background: transparent;
-  }
+body.darkness-mode .mode-toggle {
+  --mode-flash: var(--darkness-accent);
+  --mode-flash-text: var(--darkness-bg);
 }
 
 body.darkness-mode .theme-picker-menu {
@@ -100,7 +88,7 @@ body.darkness-mode .view-content pre {
 
 body.darkness-mode .view-content blockquote {
   border-left-color: var(--darkness-accent);
-  color: rgba(160, 170, 185, 0.7);
+  color: #707782;
 }
 
 body.darkness-mode .settings-modal {

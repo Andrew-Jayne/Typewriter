@@ -1,0 +1,123 @@
+<div class="toolbar collapsed" id="toolbar" data-ref="toolbar">
+    <div class="toolbar-trigger" id="toolbar-open" data-ref="open">
+        <span data-icon="hamburger"></span>
+    </div>
+    <div class="toolbar-items">
+        <button type="button" class="icon-btn" id="btn-open" data-ref="openFile" data-tooltip="Open file">
+            <span data-icon="open-file"></span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-clear" data-ref="clear" data-tooltip="Clear">
+            <span data-icon="clear"></span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-save" data-ref="save" data-tooltip="Save">
+            <span data-icon="save"></span>
+        </button>
+        <button
+            type="button"
+            class="mode-toggle"
+            data-tooltip="Switch to reader"
+            id="mode-toggle" data-ref="modeToggle"
+        >
+            <span id="icon-edit-mode"><span data-icon="edit-mode"></span></span>
+            <span id="icon-view-mode" class="hidden"
+                ><span data-icon="view-mode"></span></span
+            >
+        </button>
+        <div class="theme-picker" id="theme-picker" data-ref="themePicker">
+            <button
+                type="button"
+                class="theme-toggle"
+                data-tooltip="Select theme"
+                id="theme-toggle" data-ref="themeToggle"
+            >
+                <span data-icon="daylight"></span>
+            </button>
+            <div class="theme-picker-menu" id="theme-picker-menu">
+                <button
+                    type="button"
+                    class="theme-option"
+                    data-theme="dawn"
+                >
+                    <span class="theme-option-icon"
+                        ><span data-icon="dawn"></span></span
+                    >
+                    <span>Dawn</span>
+                </button>
+                <button
+                    type="button"
+                    class="theme-option"
+                    data-theme="daylight"
+                >
+                    <span class="theme-option-icon"
+                        ><span data-icon="daylight"></span></span
+                    >
+                    <span>Daylight</span>
+                </button>
+                <button
+                    type="button"
+                    class="theme-option"
+                    data-theme="dusk"
+                >
+                    <span class="theme-option-icon"
+                        ><span data-icon="dusk"></span></span
+                    >
+                    <span>Dusk</span>
+                </button>
+                <button
+                    type="button"
+                    class="theme-option"
+                    data-theme="darkness"
+                >
+                    <span class="theme-option-icon"
+                        ><span data-icon="darkness"></span></span
+                    >
+                    <span>Darkness</span>
+                </button>
+                <button
+                    type="button"
+                    class="theme-option"
+                    data-theme="diy"
+                >
+                    <span class="theme-option-icon"
+                        ><span data-icon="diy"></span></span
+                    >
+                    <span>DIY</span>
+                </button>
+            </div>
+        </div>
+        <button
+            type="button"
+            class="settings-toggle"
+            id="btn-settings" data-ref="settings"
+            data-tooltip="Settings"
+        >
+            <span data-icon="settings"></span>
+        </button>
+        <button
+            type="button"
+            class="icon-btn"
+            id="btn-fullscreen" data-ref="fullscreen"
+            data-tooltip="Fullscreen"
+        >
+            <span id="icon-fullscreen-enter"
+                ><span data-icon="fullscreen-enter"></span></span
+            >
+            <span id="icon-fullscreen-exit" class="hidden"
+                ><span data-icon="fullscreen-exit"></span></span
+            >
+        </button>
+        <button
+            type="button"
+            class="icon-btn"
+            id="toolbar-close" data-ref="close"
+            data-tooltip="Close menu"
+        >
+            <span data-icon="close-menu"></span>
+        </button>
+    </div>
+    <input
+        type="file"
+        id="file-input" data-ref="fileInput"
+        class="hidden"
+    />
+</div>

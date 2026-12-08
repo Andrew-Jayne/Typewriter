@@ -4,7 +4,7 @@
   --dusk-border: #4a4540;
   --dusk-hover: #3a3632;
   --dusk-mid-gray: #8a7f70;
-  --dusk-accent: #b5623f;
+  --dusk-accent: #a53e1bc1;
 }
 
 body.dusk-mode {
@@ -49,21 +49,8 @@ body.dusk-mode [data-tooltip]::after {
   color: var(--dusk-bg);
 }
 
-body.dusk-mode .mode-toggle.flash {
-  animation-name: mode-flash-dusk;
-}
-
-@keyframes mode-flash-dusk {
-  0% {
-    background: transparent;
-  }
-  30% {
-    background: #b5623f;
-    color: #ffffff;
-  }
-  100% {
-    background: transparent;
-  }
+body.dusk-mode .mode-toggle {
+  --mode-flash: var(--dusk-accent);
 }
 
 body.dusk-mode .theme-picker-menu {

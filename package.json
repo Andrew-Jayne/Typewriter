@@ -10,11 +10,11 @@
     "lint": "explicitjs src/"
   },
   "dependencies": {
-    "aspen": "https://github.com/Andrew-Jayne/Aspen/releases/download/v2beta4/aspen-v2beta4.tgz",
+    "aspen": "https://github.com/Andrew-Jayne/Aspen/releases/download/v2beta6/aspen-v2beta6.tgz",
     "marked": "latest"
   },
   "devDependencies": {
-    "explicitjs": "https://github.com/Andrew-Jayne/ExplicitJS/releases/download/v1beta7/explicitjs-1beta7.tgz",
+    "explicitjs": "https://github.com/Andrew-Jayne/ExplicitJS/releases/download/v1beta8/explicitjs-1beta8.tgz",
     "vite": "latest",
     "vite-plugin-singlefile": "latest"
   },

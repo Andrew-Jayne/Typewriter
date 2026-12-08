@@ -101,23 +101,23 @@ async function removeCustomFont(slot) {
 
 /**
  * Loads every stored font into document.fonts.
- * @returns {Promise<Set<FontSlotName>>} slots that loaded successfully
+ * @returns {Promise<Set<FontSlotName>>} slots with no usable stored font
  */
 async function loadStoredFonts() {
   /** @type {Set<FontSlotName>} */
-  const loaded = new Set();
-  for (const slot of Object.values(FontSlot)) {
+  const missing = new Set(FontSlot.values);
+  for (const slot of FontSlot.values) {
     try {
       /** @type {StoredFont | undefined} */
       const record = await settle((await getStore("readonly")).get(slot));
       if (record === undefined) continue;
       await activateFont(slot, record.blob);
-      loaded.add(slot);
+      missing.delete(slot);
     } catch (error) {
       console.error(`Could not load custom ${slot} font`, error);
     }
   }
-  return loaded;
+  return missing;
 }
 
 export { loadStoredFonts, removeCustomFont, saveCustomFont };

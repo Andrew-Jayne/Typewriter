@@ -22,7 +22,6 @@
 }
 
 .settings-modal h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 24px;
@@ -33,7 +32,6 @@
 }
 
 .settings-section h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
@@ -41,8 +39,42 @@
   margin-bottom: 12px;
 }
 
+.settings-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+
+.settings-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-fold > summary h3 {
+  margin-bottom: 0;
+}
+
+.settings-fold > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+
+.settings-fold[open] > summary {
+  margin-bottom: 12px;
+}
+
+.settings-fold[open] > summary::after {
+  transform: rotate(45deg);
+}
+
 .settings-error {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   padding: 4px 0;
 }
@@ -52,7 +84,6 @@
 }
 
 .settings-hint {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   padding: 6px 0 4px;
   font-style: italic;
@@ -64,7 +95,6 @@
   justify-content: space-between;
   padding: 10px 0;
   border-bottom: 1px solid transparent;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
 }
 
@@ -76,7 +106,7 @@
 
 .font-size-setting input[type="number"] {
   width: 60px;
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   padding: 5px 8px;
   border: 1px solid transparent;
@@ -90,7 +120,6 @@
 }
 
 .settings-select {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   padding: 5px 8px;
   border: 1px solid transparent;
@@ -106,32 +135,41 @@
   background: initial;
 }
 
-.settings-custom-font {
+.font-setting {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  border-bottom: 1px solid transparent;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
+  gap: 10px;
 }
 
-.settings-custom-font .custom-font-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  opacity: 0.7;
+.font-setting .settings-select {
+  width: 180px;
+  height: 32px;
 }
 
-.settings-custom-font button {
-  padding: 4px 10px;
-  font-size: 13px;
+.font-action-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.font-action-btn[hidden] {
+  display: none;
+}
+
+.font-action-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
 }
 
 .font-size-unit {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
 }
 
@@ -141,9 +179,20 @@
   justify-content: space-between;
   padding: 10px 0;
   border-bottom: 1px solid transparent;
-  cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
+}
+
+.toggle-control {
+  display: flex;
+  cursor: pointer;
+}
+
+.toggle-row [data-tooltip]::after {
+  left: 0;
+  transform: none;
+  width: max-content;
+  max-width: 280px;
+  white-space: normal;
 }
 
 .toggle-row input[type="checkbox"] {
@@ -185,7 +234,6 @@
 }
 
 .settings-color-row label {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   flex: 1;
   display: flex;
@@ -222,7 +270,7 @@
 
 .settings-color-input {
   width: 90px;
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   padding: 5px 8px;
   border: 1px solid transparent;

@@ -1,10 +1,10 @@
 :root {
-  --diy-bg: #faf9f5;
-  --diy-text: #141413;
-  --diy-border: #e8e6dc;
-  --diy-hover: #f0efe8;
-  --diy-accent: #d97757;
-  --diy-mid-gray: #b0aea5;
+  --diy-bg: #000000;
+  --diy-text: #00ff00;
+  --diy-border: #ffffff;
+  --diy-hover: #5c5c5c;
+  --diy-accent: #00ff00;
+  --diy-mid-gray: #bababa;
 }
 
 body.diy-mode {
@@ -49,21 +49,8 @@ body.diy-mode [data-tooltip]::after {
   color: var(--diy-bg);
 }
 
-body.diy-mode .mode-toggle.flash {
-  animation-name: mode-flash-diy;
-}
-
-@keyframes mode-flash-diy {
-  0% {
-    background: transparent;
-  }
-  30% {
-    background: var(--diy-accent);
-    color: #ffffff;
-  }
-  100% {
-    background: transparent;
-  }
+body.diy-mode .mode-toggle {
+  --mode-flash: var(--diy-accent);
 }
 
 body.diy-mode .theme-picker-menu {

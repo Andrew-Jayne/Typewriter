@@ -4,7 +4,7 @@
   --daylight-border: #dce0e8;
   --daylight-hover: #dce0e8;
   --daylight-mid-gray: #a0a6b0;
-  --daylight-accent: #5a9fd4;
+  --daylight-accent: #020a17;
 }
 
 body.daylight-mode {
@@ -49,21 +49,8 @@ body.daylight-mode [data-tooltip]::after {
   color: var(--daylight-bg);
 }
 
-body.daylight-mode .mode-toggle.flash {
-  animation-name: mode-flash-daylight;
-}
-
-@keyframes mode-flash-daylight {
-  0% {
-    background: transparent;
-  }
-  30% {
-    background: #5a9fd4;
-    color: #ffffff;
-  }
-  100% {
-    background: transparent;
-  }
+body.daylight-mode .mode-toggle {
+  --mode-flash: var(--daylight-accent);
 }
 
 body.daylight-mode .theme-picker-menu {
